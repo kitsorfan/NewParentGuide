@@ -1124,6 +1124,29 @@ export const items: readonly Item[] = [
     price: { min: 30, max: 110, typical: 60 },
     searchTerm: 'υγραντήρας ψυχρού ατμού',
   },
+  {
+    id: 'baby-scale',
+    category: 'health',
+    priority: 'optional',
+    timing: 'firstWeeks',
+    name: { el: 'Ζυγαριά βρέφους', en: 'Baby scale' },
+    why: {
+      el: 'Ο παιδίατρος ζυγίζει το μωρό σε κάθε επίσκεψη, οπότε δεν είναι απαραίτητη. Στο σπίτι δείχνει αν παίρνει βάρος ανάμεσα στις επισκέψεις, κάτι που καθησυχάζει τις πρώτες εβδομάδες, ειδικά αν θηλάζετε.',
+      en: 'Your paediatrician weighs baby at every visit, so it isn’t essential. At home it shows whether baby is gaining weight between visits, which can reassure you in the first weeks, especially if you breastfeed.',
+    },
+    tip: {
+      el: 'Ζυγίζετε το πολύ μία φορά την εβδομάδα, την ίδια ώρα, γυμνό ή πάντα με καθαρή πάνα. Το βάρος αλλάζει από τάισμα σε τάισμα, οπότε το καθημερινό ζύγισμα αγχώνει χωρίς λόγο. Οι βρεγμένες πάνες και ο παιδίατρος είναι ο πιο σίγουρος οδηγός.',
+      en: 'Weigh at most once a week, at the same time of day, naked or always in a clean nappy. Weight swings from feed to feed, so daily weighing only adds worry. Wet nappies and your paediatrician are the surest guide.',
+    },
+    quantity: { min: 1, max: 1 },
+    unit: 'piece',
+    price: { min: 20, max: 70, typical: 35 },
+    priceNote: {
+      el: 'Τη χρειάζεστε λίγους μήνες, οπότε αξίζει και δανεική ή μεταχειρισμένη.',
+      en: 'You only need it for a few months, so a borrowed or second-hand one is worth considering.',
+    },
+    searchTerm: 'ζυγαριά βρέφους',
+  },
 
   // ───────────── Clothes ─────────────
   {

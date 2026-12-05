@@ -474,6 +474,14 @@ export const photos: Readonly<Partial<Record<string, PhotoCredit>>> = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
     sourceUrl: 'https://www.flickr.com/photos/ajay_suresh/51260595296/',
   },
+  'baby-scale': {
+    file: 'images/items/baby-scale.webp',
+    title: 'Infant scales 2023',
+    creator: 'Whispyhistory',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Infant_scales_2023.jpg',
+  },
   bodysuits: {
     file: 'images/items/bodysuits.webp',
     title: 'Prenatal Βρεφικά Κορμάκια Πακέτο x5 με Αρκουδάκια για Αγόρι',

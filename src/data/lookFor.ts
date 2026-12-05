@@ -382,6 +382,24 @@ export const lookFor: Readonly<Partial<Record<string, readonly Localized[]>>> = 
       en: 'Auto shut-off when empty, easy to clean',
     },
   ],
+  'baby-scale': [
+    {
+      el: 'Ακρίβεια 5 g (όχι 10–20 g), για να φαίνονται οι μικρές αλλαγές',
+      en: '5 g accuracy (not 10–20 g), so small changes show',
+    },
+    {
+      el: 'Λειτουργία απόβαρου (tare) για πάνα ή κουβερτούλα',
+      en: 'A tare function to zero out a nappy or blanket',
+    },
+    {
+      el: 'Λειτουργία «hold» που κρατά την ένδειξη όταν το μωρό κουνιέται',
+      en: 'A “hold” function that locks the reading while baby wriggles',
+    },
+    {
+      el: 'Βαθύς, καμπυλωτός δίσκος και αντοχή έως 20 kg',
+      en: 'A deep, curved tray and a capacity of up to 20 kg',
+    },
+  ],
 
   // ── Clothes
   bodysuits: [
