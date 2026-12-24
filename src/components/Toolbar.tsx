@@ -6,18 +6,19 @@ import { useI18n } from '../i18n/useI18n'
 import { DEFAULT_FILTERS, isFiltering, togglePriority, type ItemFilters } from '../lib/filter'
 
 interface Props {
+  readonly id?: string
   readonly filters: ItemFilters
   readonly onChange: (filters: ItemFilters) => void
   readonly visibleCount: number
   readonly totalCount: number
 }
 
-export function Toolbar({ filters, onChange, visibleCount, totalCount }: Props) {
+export function Toolbar({ id, filters, onChange, visibleCount, totalCount }: Props) {
   const { t } = useI18n()
   const searchId = useId()
 
   return (
-    <div className="toolbar">
+    <div id={id} className="toolbar">
       <div className="search">
         <label htmlFor={searchId} className="visually-hidden">
           {t.searchLabel}

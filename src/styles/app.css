@@ -764,6 +764,121 @@
   background: var(--success);
 }
 
+/* What is left, per priority: three columns on wide screens, stacked on narrow ones. */
+.progress__groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px 28px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.progress-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.progress-group__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--p);
+  font-weight: 650;
+}
+
+.progress-group__count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-group__bar {
+  margin-top: 0;
+}
+
+.progress-group__bar::-webkit-progress-value {
+  background: var(--p);
+}
+
+.progress-group__bar::-moz-progress-bar {
+  background: var(--p);
+}
+
+.progress-group__remaining {
+  color: var(--text-3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-group__missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.progress-group__missing-label {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.missing-chip {
+  max-width: 100%;
+  padding: 3px 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.missing-chip:hover {
+  border-color: var(--p);
+  background: var(--p-soft);
+  color: var(--p);
+}
+
+.progress-group__missing .text-button {
+  font-size: 0.8rem;
+}
+
+.progress-group__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--success);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+/* A card reached from the "still missing" list: outlined while it has focus. */
+.item-card:focus,
+.item-card:focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 3px;
+  border-radius: var(--radius-lg);
+}
+
 .hint-banner {
   display: flex;
   align-items: center;
@@ -789,6 +904,13 @@
   border-bottom: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
+}
+
+@media (max-width: 1023px) {
+  .toolbar {
+    /* Clear the fixed top bar when "+N more" scrolls here. */
+    scroll-margin-top: var(--topbar-height);
+  }
 }
 
 @media (min-width: 1024px) {

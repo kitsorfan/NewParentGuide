@@ -183,6 +183,64 @@ describe('Shopping list page', () => {
     expect(screen.getByText(`You have 2 of ${items.length}`)).toBeInTheDocument()
   })
 
+  it('shows what is still missing per priority, jumps to it and filters to the rest', async () => {
+    const user = userEvent.setup()
+    const essentials = items.filter((item) => item.priority === 'essential')
+    const optional = items.filter((item) => item.priority === 'optional')
+    // Every essential but the car seat and the thermometer, every recommended item, no optional.
+    const owned = items.filter(
+      (item) =>
+        (item.priority === 'essential' && item.id !== 'car-seat' && item.id !== 'thermometer') ||
+        item.priority === 'recommended',
+    )
+    window.localStorage.setItem(
+      OWNED_STORAGE_KEY,
+      JSON.stringify(Object.fromEntries(owned.map((item) => [item.id, item.quantity.min]))),
+    )
+    renderWithI18n(<App />, 'en')
+
+    const [essentialGroup, recommendedGroup, optionalGroup] = within(
+      screen.getByRole('list', { name: en.progressByPriority }),
+    ).getAllByRole('listitem')
+    if (!essentialGroup || !recommendedGroup || !optionalGroup) throw new Error('missing groups')
+
+    expect(
+      within(essentialGroup).getByRole('progressbar', {
+        name: `Essentials: you have ${essentials.length - 2} of ${essentials.length}`,
+      }),
+    ).toBeInTheDocument()
+    expect(
+      within(essentialGroup)
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['Infant car seat 0–13 kg (i-Size)', 'Digital thermometer'])
+    expect(within(recommendedGroup).getByText(en.progressAllDone)).toBeInTheDocument()
+
+    // A search hides the thermometer; jumping to it clears the search and focuses its card.
+    await user.type(screen.getByRole('searchbox'), 'bottle')
+    expect(screen.queryByTestId('item-thermometer')).not.toBeInTheDocument()
+    await user.click(
+      within(essentialGroup).getByRole('button', { name: 'Go to item: Digital thermometer' }),
+    )
+    expect(screen.getByRole('searchbox')).toHaveValue('')
+    await vi.waitFor(() => expect(screen.getByTestId('item-thermometer')).toHaveFocus())
+
+    // "+N more" narrows the list to the optional items still missing.
+    await user.click(within(optionalGroup).getByRole('button', { name: /^\+\d+ more/ }))
+    expect(screen.getByRole('button', { name: en.priority.optional, pressed: true })).toBeVisible()
+    expect(screen.getByRole('checkbox', { name: en.hideOwned })).toBeChecked()
+    expect(screen.getByText(`${optional.length} of ${items.length}`)).toBeInTheDocument()
+  })
+
+  it('names the missing items only once something is ticked', async () => {
+    const user = userEvent.setup()
+    renderWithI18n(<App />, 'en')
+    expect(screen.queryAllByRole('button', { name: /^Go to item:/ })).toEqual([])
+
+    await user.click(within(screen.getByTestId('item-sterilizer')).getByText(en.ownedShort))
+    expect(screen.getAllByRole('button', { name: /^Go to item:/ }).length).toBeGreaterThan(0)
+  })
+
   it('filters by priority and search, and can reset', async () => {
     const user = userEvent.setup()
     renderWithI18n(<App />, 'en')

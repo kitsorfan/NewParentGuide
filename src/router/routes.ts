@@ -40,3 +40,8 @@ export function routeHref(page: PageId, section?: string): string {
 export function sectionDomId(section: string): string {
   return `sec-${section}`
 }
+
+/** DOM id of a shopping-list item's card. */
+export function itemDomId(itemId: string): string {
+  return `item-${itemId}`
+}

@@ -67,6 +67,18 @@ const el = {
   progressRemaining: 'απομένουν ~{amount}',
   clearOwned: 'Μηδενισμός',
   confirmClear: 'Να καθαριστούν όλα τα τσεκαρισμένα είδη;',
+  progressByPriority: 'Πρόοδος ανά προτεραιότητα',
+  priorityPlural: {
+    essential: 'Απαραίτητα',
+    recommended: 'Συνιστώμενα',
+    optional: 'Προαιρετικά',
+  },
+  progressGroupLabel: '{priority}: έχετε {done} από {total}',
+  progressMissing: { one: 'Λείπει:', other: 'Λείπουν:' },
+  progressJump: 'Μετάβαση στο είδος: {name}',
+  progressMore: '+{count} ακόμη',
+  progressMoreLabel: '{priority}: εμφάνιση όλων όσων λείπουν',
+  progressAllDone: 'Όλα έτοιμα',
 
   legendHint: 'Περάστε το ποντίκι πάνω από ένα είδος (ή πατήστε το ⓘ) για να δείτε γιατί αξίζει.',
   priority: {
@@ -372,6 +384,18 @@ const en: Messages = {
   progressRemaining: '~{amount} to go',
   clearOwned: 'Reset',
   confirmClear: 'Clear every item you ticked?',
+  progressByPriority: 'Progress by priority',
+  priorityPlural: {
+    essential: 'Essentials',
+    recommended: 'Recommended',
+    optional: 'Optional',
+  },
+  progressGroupLabel: '{priority}: you have {done} of {total}',
+  progressMissing: { one: 'Still missing:', other: 'Still missing:' },
+  progressJump: 'Go to item: {name}',
+  progressMore: '+{count} more',
+  progressMoreLabel: '{priority}: show everything missing',
+  progressAllDone: 'All set',
 
   legendHint: 'Hover over an item (or tap ⓘ) to see why it is worth buying.',
   priority: {

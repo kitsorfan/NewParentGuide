@@ -3,6 +3,7 @@ import type { Item } from '../data/types'
 import {
   budgetTiers,
   itemEstimate,
+  progressByPriority,
   remainingEstimate,
   sumEstimates,
   sumRemaining,
@@ -85,5 +86,31 @@ describe('budgetTiers', () => {
     expect(tiers.map((tier) => tier.upTo)).toEqual(['essential', 'recommended', 'optional'])
     expect(tiers.map((tier) => tier.itemCount)).toEqual([2, 3, 4])
     expect(tiers.map((tier) => tier.estimate.typical)).toEqual([45, 60, 140])
+  })
+})
+
+describe('progressByPriority', () => {
+  const list = [bottles, carSeat, sterilizer, bouncer]
+
+  it('splits progress by priority, essentials first, with what is still missing', () => {
+    const [essential, recommended, optional] = progressByPriority(
+      list,
+      { bottles: 1, sterilizer: 1 },
+      new Set(),
+    )
+    expect(essential).toMatchObject({ priority: 'essential', total: 2, done: 0 })
+    expect(essential?.missing).toEqual([bottles, carSeat])
+    // Bottles: 4 more to reach the typical 5, at 9 €; the car seat is outside the budget.
+    expect(essential?.remaining.typical).toBe(36)
+    expect(recommended).toMatchObject({ total: 1, done: 1, missing: [] })
+    expect(recommended?.remaining.typical).toBe(0)
+    expect(optional).toMatchObject({ total: 1, done: 0, missing: [bouncer] })
+  })
+
+  it('leaves out items marked "don’t need"', () => {
+    const [essential, , optional] = progressByPriority(list, {}, new Set(['car-seat', 'bouncer']))
+    expect(essential).toMatchObject({ total: 1, done: 0, missing: [bottles] })
+    expect(optional).toMatchObject({ total: 0, done: 0, missing: [] })
+    expect(optional?.remaining.typical).toBe(0)
   })
 })

@@ -7,6 +7,7 @@ import { useI18n } from '../i18n/useI18n'
 import { itemEstimate } from '../lib/budget'
 import { skroutzSearchUrl } from '../lib/links'
 import { hasEnough } from '../lib/owned'
+import { itemDomId } from '../router/routes'
 import { CATEGORY_ICONS } from './icons'
 import { InfoHint } from './InfoHint'
 import { OwnControl } from './OwnControl'
@@ -60,6 +61,7 @@ export const ItemCard = memo(function ItemCard({
 
   return (
     <article
+      id={itemDomId(item.id)}
       className={`card item-card${owned ? ' is-owned' : ''}${skipped ? ' is-skipped' : ''}`}
       data-priority={item.priority}
       data-testid={`item-${item.id}`}

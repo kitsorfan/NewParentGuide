@@ -10,13 +10,23 @@ import { items } from '../data/items'
 import { REFERENCE_ORDER_TOTAL, referenceOrder } from '../data/referenceOrder'
 import { groupByCategory, itemsByCategory, references } from '../lib/catalog'
 import { tips } from '../data/tips'
-import { PRIORITIES, type Item } from '../data/types'
+import { PRIORITIES, type Item, type Priority } from '../data/types'
 import type { OwnedItems } from '../hooks/useOwnedItems'
 import { useI18n } from '../i18n/useI18n'
-import type { ItemFilters } from '../lib/filter'
-import { sectionDomId } from '../router/routes'
+import { DEFAULT_FILTERS, type ItemFilters } from '../lib/filter'
+import { itemDomId, sectionDomId } from '../router/routes'
 
 const shoppingTips = tips.filter((tip) => tip.page === 'checklist')
+const TOOLBAR_ID = 'item-filters'
+
+/** Scrolls an item's card into view and moves focus to it, which outlines it. */
+function focusCard(itemId: string): void {
+  const card = document.getElementById(itemDomId(itemId))
+  if (!card) return
+  card.scrollIntoView?.({ block: 'center' })
+  card.tabIndex = -1
+  card.focus({ preventScroll: true })
+}
 
 interface Props extends OwnedItems {
   readonly filters: ItemFilters
@@ -36,6 +46,21 @@ export function ChecklistPage({
 }: Props) {
   const { t } = useI18n()
   const visibleByCategory = groupByCategory(visible)
+
+  const jumpToItem = (item: Item) => {
+    // A missing item is only hidden by the search or the priority chips: clear those.
+    if (!visible.includes(item))
+      onFiltersChange({ ...DEFAULT_FILTERS, hideOwned: filters.hideOwned })
+    // Wait a frame so a card that was filtered out is back in the DOM.
+    requestAnimationFrame(() => focusCard(item.id))
+  }
+
+  const showMissing = (priority: Priority) => {
+    onFiltersChange({ query: '', priorities: [priority], hideOwned: true })
+    requestAnimationFrame(() =>
+      document.getElementById(TOOLBAR_ID)?.scrollIntoView?.({ block: 'start' }),
+    )
+  }
 
   return (
     <>
@@ -57,6 +82,8 @@ export function ChecklistPage({
         referenceTotal={REFERENCE_ORDER_TOTAL}
         referenceCount={referenceOrder.length}
         onClearOwned={clear}
+        onJumpToItem={jumpToItem}
+        onShowMissing={showMissing}
       />
 
       <p className="hint-banner">
@@ -65,6 +92,7 @@ export function ChecklistPage({
       </p>
 
       <Toolbar
+        id={TOOLBAR_ID}
         filters={filters}
         onChange={onFiltersChange}
         visibleCount={visible.length}

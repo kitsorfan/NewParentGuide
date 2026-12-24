@@ -1,9 +1,10 @@
 import { useMemo } from 'react'
-import type { Item } from '../data/types'
+import type { Item, Priority } from '../data/types'
 import { formatEuro, formatEuroRange, interpolate } from '../i18n/format'
 import { useI18n } from '../i18n/useI18n'
-import { budgetTiers, sumRemaining } from '../lib/budget'
-import { completeIds, type OwnedCounts } from '../lib/owned'
+import { addEstimates, budgetTiers, progressByPriority, ZERO_ESTIMATE } from '../lib/budget'
+import type { OwnedCounts } from '../lib/owned'
+import { PriorityProgressList } from './PriorityProgress'
 
 interface Props {
   readonly items: readonly Item[]
@@ -14,6 +15,10 @@ interface Props {
   readonly referenceTotal: number
   readonly referenceCount: number
   readonly onClearOwned: () => void
+  /** Brings an item's card into view. */
+  readonly onJumpToItem: (item: Item) => void
+  /** Filters the list down to what is still missing of one priority. */
+  readonly onShowMissing: (priority: Priority) => void
 }
 
 export function BudgetSummary({
@@ -23,15 +28,17 @@ export function BudgetSummary({
   referenceTotal,
   referenceCount,
   onClearOwned,
+  onJumpToItem,
+  onShowMissing,
 }: Props) {
   const { lang, t } = useI18n()
   const tiers = useMemo(() => budgetTiers(items), [items])
-  const needed = useMemo(() => items.filter((item) => !skipped.has(item.id)), [items, skipped])
-  const remaining = useMemo(() => sumRemaining(needed, counts), [needed, counts])
+  const groups = useMemo(() => progressByPriority(items, counts, skipped), [items, counts, skipped])
+  const total = groups.reduce((sum, group) => sum + group.total, 0)
+  const done = groups.reduce((sum, group) => sum + group.done, 0)
+  const remaining = groups.map((group) => group.remaining).reduce(addEstimates, ZERO_ESTIMATE)
   const tierLabels = [t.budgetEssentials, t.budgetRecommended, t.budgetAll]
-  const done = useMemo(() => completeIds(needed, counts).size, [needed, counts])
   const started = Object.keys(counts).length > 0 || skipped.size > 0
-  const percent = needed.length === 0 ? 0 : Math.round((done / needed.length) * 100)
 
   return (
     <section className="budget" aria-labelledby="budget-title">
@@ -67,9 +74,7 @@ export function BudgetSummary({
 
       <div className="progress">
         <div className="progress__text">
-          <span id="progress-label" className="progress__label">
-            {interpolate(t.progressLabel, { done, total: needed.length })}
-          </span>
+          <span className="progress__label">{interpolate(t.progressLabel, { done, total })}</span>
           <span className="progress__remaining">
             {interpolate(t.progressRemaining, {
               amount: formatEuro(Math.round(remaining.typical), lang),
@@ -87,14 +92,12 @@ export function BudgetSummary({
             </button>
           )}
         </div>
-        <progress
-          className="progress__bar"
-          aria-labelledby="progress-label"
-          max={100}
-          value={percent}
-        >
-          {percent}%
-        </progress>
+        <PriorityProgressList
+          groups={groups}
+          listMissing={started}
+          onJumpToItem={onJumpToItem}
+          onShowMissing={onShowMissing}
+        />
       </div>
     </section>
   )

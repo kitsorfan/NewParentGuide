@@ -1,4 +1,5 @@
 import { PRIORITIES, type Item, type Priority } from '../data/types'
+import { hasEnough, type OwnedCounts } from './owned'
 
 export interface Estimate {
   readonly min: number
@@ -74,5 +75,36 @@ export function budgetTiers(items: readonly Item[]): BudgetTier[] {
     const included = new Set(PRIORITIES.slice(0, index + 1))
     const tierItems = items.filter((item) => included.has(item.priority))
     return { upTo, estimate: sumEstimates(tierItems), itemCount: tierItems.length }
+  })
+}
+
+export interface PriorityProgress {
+  readonly priority: Priority
+  /** Items of this priority the user needs: everything not marked "don't need". */
+  readonly total: number
+  /** How many of those they have enough of. */
+  readonly done: number
+  /** The needed items they don't have enough of yet, in list order. */
+  readonly missing: readonly Item[]
+  /** What is still left to spend on them. */
+  readonly remaining: Estimate
+}
+
+/** Progress for each priority, essentials first, leaving out items marked "don't need". */
+export function progressByPriority(
+  items: readonly Item[],
+  counts: OwnedCounts,
+  skipped: ReadonlySet<string>,
+): PriorityProgress[] {
+  return PRIORITIES.map((priority) => {
+    const needed = items.filter((item) => item.priority === priority && !skipped.has(item.id))
+    const missing = needed.filter((item) => !hasEnough(item, counts[item.id] ?? 0))
+    return {
+      priority,
+      total: needed.length,
+      done: needed.length - missing.length,
+      missing,
+      remaining: sumRemaining(needed, counts),
+    }
   })
 }
