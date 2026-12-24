@@ -1410,6 +1410,30 @@ export const items: readonly Item[] = [
     price: { min: 9, max: 15, typical: 13 },
     searchTerm: 'κρέμα θηλών λανολίνη',
   },
+  {
+    id: 'nipple-shields',
+    category: 'mom',
+    priority: 'optional',
+    timing: 'firstWeeks',
+    name: { el: 'Ψευδοθηλές θηλασμού', en: 'Nipple shields' },
+    why: {
+      el: 'Λεπτά καλύμματα σιλικόνης που μπαίνουν πάνω στη θηλή την ώρα του θηλασμού. Βοηθούν όταν το μωρό δυσκολεύεται να πιάσει, π.χ. με επίπεδες ή εισέχουσες θηλές ή με πρόωρο μωρό, και ξεκουράζουν τις θηλές όταν έχουν σκάσει.',
+      en: 'Thin silicone covers worn over the nipple during feeds. They help when baby struggles to latch, e.g. with flat or inverted nipples or a premature baby, and give cracked nipples a rest.',
+    },
+    tip: {
+      el: 'Μην τις πάρετε «για καλό και για κακό». Χρησιμοποιήστε τες με καθοδήγηση από σύμβουλο θηλασμού ή μαία: σε λάθος μέγεθος ή για πολύ καιρό μπορεί να μειώσουν το γάλα που παίρνει το μωρό. Ο πόνος συνήθως φεύγει με καλύτερο πιάσιμο.',
+      en: 'Don’t buy them “just in case”. Use them with guidance from a lactation consultant or midwife: in the wrong size, or for too long, they can reduce how much milk baby gets. Pain usually goes with a better latch.',
+    },
+    condition: IF_BREASTFEEDING,
+    quantity: { min: 1, max: 1 },
+    unit: 'pack',
+    price: { min: 7, max: 16, typical: 11 },
+    priceNote: {
+      el: 'Τιμή ανά συσκευασία 2 τεμ. με θήκη.',
+      en: 'Price per pack of 2 with a case.',
+    },
+    searchTerm: 'ψευδοθηλές θηλασμού',
+  },
 
   // ───────────── Play & development ─────────────
   {

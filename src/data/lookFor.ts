@@ -439,6 +439,21 @@ export const lookFor: Readonly<Partial<Record<string, readonly Localized[]>>> = 
       en: 'Stretchy fabric (your size will change)',
     },
   ],
+  'nipple-shields': [
+    {
+      el: 'Μέγεθος στη διάμετρο της θηλής σας (συνήθως 16, 20 ή 24 mm)· ρωτήστε τη σύμβουλο θηλασμού',
+      en: 'Sized to your nipple’s diameter (usually 16, 20 or 24 mm); ask your lactation consultant',
+    },
+    {
+      el: 'Πολύ λεπτή, μαλακή σιλικόνη χωρίς BPA',
+      en: 'Very thin, soft BPA-free silicone',
+    },
+    {
+      el: 'Κομμένο σχήμα, ώστε το μωρό να ακουμπά το δέρμα σας',
+      en: 'A cut-away shape, so baby stays in touch with your skin',
+    },
+    { el: 'Θήκη για να μένουν καθαρές', en: 'A case to keep them clean' },
+  ],
 
   // ── Play
   bouncer: [

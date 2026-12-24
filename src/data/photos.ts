@@ -603,6 +603,15 @@ export const photos: Readonly<Partial<Record<string, PhotoCredit>>> = {
     sourceUrl:
       'https://www.bestprice.gr/item/2158763220/lansinoh-hpa-lanolin-krema-gia-thiles-40ml.html',
   },
+  'nipple-shields': {
+    file: 'images/items/nipple-shields.webp',
+    title: 'Ecobub nipple shield - Made in Australia',
+    creator: 'Mrsbigbody',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Ecobub_nipple_shield-_Made_in_Australia.webp',
+  },
   'contrast-cards': {
     file: 'images/items/contrast-cards.webp',
     title: 'Banana Panda Κάρτες Υψηλής Αντίθεσης BP76276',
